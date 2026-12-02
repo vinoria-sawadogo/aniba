@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSeasonAnime } from "@/lib/queries/anime";
+import { AnimeCard } from "@/components/anime-card";
 
 const SEASONS = ["winter", "spring", "summer", "fall"] as const;
 type SeasonSlug = (typeof SEASONS)[number];
@@ -59,24 +60,7 @@ export default async function SeasonPage({ params }: Props) {
 
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {items.map((item) => (
-          <li key={item.id}>
-            {item.coverUrl ? (
-              <img
-                src={item.coverUrl}
-                alt={item.titleEnglish ?? item.titleRomaji}
-                loading="lazy"
-                className="aspect-[2/3] w-full rounded object-cover"
-              />
-            ) : (
-              <div className="aspect-[2/3] w-full rounded bg-gray-200" />
-            )}
-            <p className="mt-2 text-sm font-medium">
-              {item.titleEnglish ?? item.titleRomaji}
-            </p>
-            <p className="text-xs text-gray-500">
-              {item.format} · {item.episodes ?? "?"} eps
-            </p>
-          </li>
+          <AnimeCard key={item.id} item={item} />
         ))}
       </ul>
     </main>
