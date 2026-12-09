@@ -3,6 +3,7 @@ import { db } from "../db";
 import { anime, animeTags, tags } from "../db/schema";
 import { fetchSeasonPage, type AniListMedia, type Season } from "./anilist";
 import { toAnimeRow } from "./map-anime";
+type NewAnime = typeof anime.$inferInsert;
 
 const PAUSE_BETWEEN_PAGES_MS = 2000;
 const MAX_ATTEMPTS = 4;
@@ -27,7 +28,7 @@ async function fetchPageWithRetry(season: Season, year: number, page: number) {
 }
 
 async function savePage(media: AniListMedia[]) {
-  const valid = [];
+  const valid: { item: AniListMedia; row: NewAnime }[] = [];
 
   for (const item of media) {
     const row = toAnimeRow(item);
